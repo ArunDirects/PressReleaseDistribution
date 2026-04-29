@@ -237,6 +237,26 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
   font-family: 'Syne', sans-serif;
 }
 
+/* CONTACT INFO BLOCK */
+.contact-info {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(61,142,240,0.05);
+  border: 1px solid rgba(61,142,240,0.15);
+  border-radius: 8px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.contact-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: var(--muted);
+}
+.contact-icon { font-size: 12px; flex-shrink: 0; width: 16px; text-align: center; }
+.contact-row a {
+  color: var(--accent2); text-decoration: none;
+  transition: color 0.15s; word-break: break-all;
+}
+.contact-row a:hover { color: var(--accent); text-decoration: underline; }
+
 /* RECOMMENDATION TABLE */
 .rec-section { margin-top: 48px; }
 .sec-heading {
@@ -287,13 +307,13 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
 <body>
 
 <div class="header">
-  <div class="header-eyebrow">Agency Resource · 2025 Edition</div>
+  <div class="header-eyebrow">Agency Resource · 2026 Edition</div>
   <h1>Press Release Distribution<br><span>Complete Agency Guide</span></h1>
   <p>15 services evaluated across all your client niches — filter by category to see which platforms best serve each type of client. Optimized for 1–5 releases/month volume and AI search readiness.</p>
   <div class="stat-row">
     <div class="stat"><div class="stat-val">15</div><div class="stat-label">Services Reviewed</div></div>
     <div class="stat"><div class="stat-val">16</div><div class="stat-label">Client Niches Covered</div></div>
-    <div class="stat"><div class="stat-val">$9</div><div class="stat-label">Lowest Per-Release</div></div>
+    <div class="stat"><div class="stat-val">$23</div><div class="stat-label">Lowest Per-Release</div></div>
     <div class="stat"><div class="stat-val">5/5</div><div class="stat-label">Top AI-Ready Score</div></div>
   </div>
 </div>
@@ -333,7 +353,7 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
   <div class="cards-grid" id="cards-grid">
 
     <!-- 1. EIN Presswire -->
-    <div class="card" data-rank="1" data-price="49" data-ai="5"
+    <div class="card" data-rank="1" data-price="149" data-ai="5"
       data-niches="medical,education,home,legal,restaurant,beauty,auto,tech,retail,nonprofit,dental,pet,travel,construction,realestate,fitness">
       <div class="card-stripe stripe-gold"></div>
       <div class="card-top">
@@ -345,8 +365,8 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$49.95</span><span class="price-suffix">/ release</span>
-          <div class="price-plans">Free trial → $99.95/mo unlimited · Agency bundles available on request</div>
+          <span class="price-main">$149</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Single: $149 · 5-pack: $499 (~$99/ea) · 15-pack: $999 (~$66.60/ea) · No membership required</div>
         </div>
         <div class="niches">
           <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
@@ -367,11 +387,22 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">1–5/mo ✓ ideal</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.einpresswire.com" target="_blank">einpresswire.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+12023353939">+1 (202) 335-3939</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><span>Contact form: einpresswire.com/contact</span></div>
+        </div>
+      </div>
+    </div>tact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.einpresswire.com" target="_blank">einpresswire.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+12023353939">+1 (202) 335-3939</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><span>Contact form at einpresswire.com/contact</span></div>
+        </div>
       </div>
     </div>
 
     <!-- 2. Newswire.com -->
-    <div class="card" data-rank="2" data-price="99" data-ai="5"
+    <div class="card" data-rank="2" data-price="349" data-ai="5"
       data-niches="medical,education,home,legal,restaurant,beauty,auto,tech,retail,nonprofit,dental,pet,travel,construction,realestate,fitness">
       <div class="card-stripe stripe-blue"></div>
       <div class="card-top">
@@ -383,8 +414,8 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$99</span><span class="price-suffix">/ release</span>
-          <div class="price-plans">Basic: $99 · Advanced: $199 · Agency white-label: custom pricing</div>
+          <span class="price-main">$349</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Single: $349 · State: $699 · National: $899 · Agency white-label: custom pricing</div>
         </div>
         <div class="niches">
           <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-travel">Travel</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-construction">Construction</span><span class="niche n-pet">Pet</span>
@@ -405,6 +436,11 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">1–5/mo ✓ ideal</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.newswire.com" target="_blank">newswire.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+18007137278">+1 (800) 713-7278</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:support@newswire.com">support@newswire.com</a></div>
+        </div>
       </div>
     </div>
 
@@ -422,7 +458,7 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       <div class="card-body">
         <div class="price-block">
           <span class="price-main">$99</span><span class="price-suffix">/ release</span>
-          <div class="price-plans">Basic: $99 · Standard: $159 · Advanced: $289 · Cision media add-ons available</div>
+          <div class="price-plans">Basic: $99 (online only) · Advanced: $189 · Premium: $389 · Cision media add-ons available</div>
         </div>
         <div class="niches">
           <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
@@ -443,11 +479,16 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">1–5/mo ✓ ideal</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.prweb.com" target="_blank">prweb.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+18552043479">+1 (855) 204-3479</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:support@cision.com">support@cision.com</a></div>
+        </div>
       </div>
     </div>
 
     <!-- 4. Accesswire -->
-    <div class="card" data-rank="4" data-price="225" data-ai="4"
+    <div class="card" data-rank="4" data-price="175" data-ai="4"
       data-niches="medical,education,legal,tech,retail,nonprofit,dental,realestate,fitness,travel,auto">
       <div class="card-stripe stripe-blue"></div>
       <div class="card-top">
@@ -459,8 +500,8 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$225</span><span class="price-suffix">/ release</span>
-          <div class="price-plans">Per release: ~$225 · Agency subscription plans available (significant discount)</div>
+          <span class="price-main">$175</span><span class="price-suffix">+ / release</span>
+          <div class="price-plans">Online Only: $175 · National distribution: $395+ · Flat-fee, unlimited words · Agency subscription plans available</div>
         </div>
         <div class="niches">
           <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-travel">Travel</span><span class="niche n-auto">Auto</span>
@@ -481,11 +522,16 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">1–5/mo ✓</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.accesswire.com" target="_blank">accesswire.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+18888082227">+1 (888) 808-2227</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:sales@accessnewswire.com">sales@accessnewswire.com</a></div>
+        </div>
       </div>
     </div>
 
     <!-- 5. eReleases -->
-    <div class="card" data-rank="5" data-price="299" data-ai="4"
+    <div class="card" data-rank="5" data-price="399" data-ai="4"
       data-niches="medical,education,home,legal,tech,retail,nonprofit,dental,realestate,fitness,travel,construction,beauty,restaurant,auto,pet">
       <div class="card-stripe stripe-gold"></div>
       <div class="card-top">
@@ -497,8 +543,8 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$299</span><span class="price-suffix">/ release</span>
-          <div class="price-plans">Buzzbuilder: $299 · Newsmaker: $399 · PR Pro: $499 · Writing assistance available</div>
+          <span class="price-main">$399</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Buzzbuilder: $399 · Newsmaker: $499 · PR Pro: $599 · Writing assistance available (+$300)</div>
         </div>
         <div class="niches">
           <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
@@ -519,11 +565,16 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">1–5/mo ✓ ideal</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.ereleases.com" target="_blank">ereleases.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+18007105535">+1 (800) 710-5535</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:info@ereleases.com">info@ereleases.com</a></div>
+        </div>
       </div>
     </div>
 
     <!-- 6. Prowly -->
-    <div class="card" data-rank="6" data-price="258" data-ai="3"
+    <div class="card" data-rank="6" data-price="369" data-ai="3"
       data-niches="medical,education,home,legal,restaurant,beauty,auto,tech,retail,nonprofit,dental,pet,travel,construction,realestate,fitness">
       <div class="card-stripe stripe-purple"></div>
       <div class="card-top">
@@ -535,8 +586,8 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$258</span><span class="price-suffix">/ month</span>
-          <div class="price-plans">Essential: $258/mo · Pro: $429/mo · Unlimited releases + journalist CRM included</div>
+          <span class="price-main">$369</span><span class="price-suffix">/ month</span>
+          <div class="price-plans">Starts at: $369/mo · Pro: custom pricing · Unlimited releases + journalist CRM included</div>
         </div>
         <div class="niches">
           <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
@@ -557,11 +608,16 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">Better at 6+/mo</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://prowly.com" target="_blank">prowly.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><span>Contact via website form</span></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:contact@prowly.com">contact@prowly.com</a></div>
+        </div>
       </div>
     </div>
 
     <!-- 7. GlobeNewswire -->
-    <div class="card" data-rank="7" data-price="250" data-ai="4"
+    <div class="card" data-rank="7" data-price="350" data-ai="4"
       data-niches="medical,education,legal,tech,retail,nonprofit,dental,realestate,fitness,travel,auto">
       <div class="card-stripe stripe-blue"></div>
       <div class="card-top">
@@ -573,8 +629,8 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$250</span><span class="price-suffix">+ / release</span>
-          <div class="price-plans">Starter: ~$250 · Pro: ~$450 · Enterprise custom · Multilingual options</div>
+          <span class="price-main">$350</span><span class="price-suffix">+ / release</span>
+          <div class="price-plans">Base (400 words): ~$350 · National/full: ~$600–$930 · Enterprise custom · Multilingual options</div>
         </div>
         <div class="niches">
           <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-travel">Travel</span><span class="niche n-auto">Auto</span><span class="niche n-fitness">Fitness</span>
@@ -595,11 +651,16 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">1–5/mo ✓</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.globenewswire.com" target="_blank">globenewswire.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><span>Request quote via website</span></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><span>Contact form: globenewswire.com</span></div>
+        </div>
       </div>
     </div>
 
     <!-- 8. Send2Press -->
-    <div class="card" data-rank="8" data-price="89" data-ai="3"
+    <div class="card" data-rank="8" data-price="99" data-ai="3"
       data-niches="education,home,restaurant,beauty,auto,retail,nonprofit,pet,travel,construction,realestate,fitness,dental">
       <div class="card-stripe stripe-green"></div>
       <div class="card-top">
@@ -611,8 +672,8 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$89</span><span class="price-suffix">/ release</span>
-          <div class="price-plans">Economy: $89 · Standard: $149 · Premium: $249 · All include journalist delivery</div>
+          <span class="price-main">$99</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Economy: $99 (state) · Standard: $199 (national) · Premium: $299 · All include journalist delivery</div>
         </div>
         <div class="niches">
           <span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-dental">Dental</span>
@@ -633,11 +694,16 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">1–5/mo ✓ ideal</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.send2press.com" target="_blank">send2press.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+13103734856">+1 (310) 373-4856</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:help@send2press.com">help@send2press.com</a></div>
+        </div>
       </div>
     </div>
 
     <!-- 9. PR Underground -->
-    <div class="card" data-rank="9" data-price="30" data-ai="2"
+    <div class="card" data-rank="9" data-price="74" data-ai="2"
       data-niches="education,home,restaurant,beauty,auto,retail,pet,construction,realestate,fitness,dental">
       <div class="card-stripe stripe-green"></div>
       <div class="card-top">
@@ -649,8 +715,8 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$30</span><span class="price-suffix">/ release</span>
-          <div class="price-plans">Single: $30 · 10-pack: $249 (~$25 each) · Monthly subscription plans available</div>
+          <span class="price-main">$74.99</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Single: $74.99 · 10-pack: ~$499 (~$50 each) · Monthly subscription plans available</div>
         </div>
         <div class="niches">
           <span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span><span class="niche n-pet">Pet</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-dental">Dental</span>
@@ -670,6 +736,11 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
             </div>
           </div>
           <span class="vol-badge">1–5/mo ✓ ideal</span>
+        </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.prunderground.com" target="_blank">prunderground.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+16468016772">+1 (646) 801-6772</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><span>Contact form: prunderground.com/contact-us</span></div>
         </div>
       </div>
     </div>
@@ -709,11 +780,16 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">Starter budget</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.prlog.org" target="_blank">prlog.org</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><span>No public phone — web-only</span></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><span>Contact form: prlog.org/email-contact.html</span></div>
+        </div>
       </div>
     </div>
 
     <!-- 11. 24-7 Press Release -->
-    <div class="card" data-rank="11" data-price="19" data-ai="2"
+    <div class="card" data-rank="11" data-price="49" data-ai="2"
       data-niches="education,home,restaurant,beauty,auto,retail,nonprofit,pet,construction,realestate,fitness">
       <div class="card-stripe stripe-purple"></div>
       <div class="card-top">
@@ -721,12 +797,12 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           <div class="card-name">24-7 Press Release</div>
           <div class="card-tagline">Ultra-budget entry point</div>
         </div>
-        <span class="badge badge-budget">From $19</span>
+        <span class="badge badge-budget">From $49</span>
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$19</span><span class="price-suffix">/ release</span>
-          <div class="price-plans">Startup: $19 · Visibility Boost: $59 · PR Agency: $99 · All tiers self-serve</div>
+          <span class="price-main">$49</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Startup: $49 · Visibility Boost: $69 · PR Agency: $99 · All tiers self-serve</div>
         </div>
         <div class="niches">
           <span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-pet">Pet</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
@@ -747,11 +823,16 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">Tight budgets</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.24-7pressrelease.com" target="_blank">24-7pressrelease.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+18888809539">+1 (888) 880-9539</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:support@24-7pressrelease.com">support@24-7pressrelease.com</a></div>
+        </div>
       </div>
     </div>
 
     <!-- 12. IssueWire -->
-    <div class="card" data-rank="12" data-price="9" data-ai="2"
+    <div class="card" data-rank="12" data-price="23" data-ai="2"
       data-niches="education,home,restaurant,beauty,auto,retail,nonprofit,pet,construction,realestate,fitness,dental">
       <div class="card-stripe stripe-gray"></div>
       <div class="card-top">
@@ -759,12 +840,12 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           <div class="card-name">IssueWire</div>
           <div class="card-tagline">Cheapest paid option</div>
         </div>
-        <span class="badge badge-budget">From $9</span>
+        <span class="badge badge-budget">From $23</span>
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$9</span><span class="price-suffix">/ release</span>
-          <div class="price-plans">Basic: $9 · Standard: $49 · Premium: $99 · Agency volume packs available</div>
+          <span class="price-main">$23</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Basic: $23 · Pro: $65 · Premium: $99 · Agency volume packs available</div>
         </div>
         <div class="niches">
           <span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-pet">Pet</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-dental">Dental</span>
@@ -784,6 +865,11 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
             </div>
           </div>
           <span class="vol-badge">Volume friendly</span>
+        </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.issuewire.com" target="_blank">issuewire.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><span>Contact via website form</span></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><span>Contact form: issuewire.com/contact</span></div>
         </div>
       </div>
     </div>
@@ -823,6 +909,11 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">Free option</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.openpr.com" target="_blank">openpr.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><span>No public phone — web-only</span></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><span>Contact form: openpr.com/contact</span></div>
+        </div>
       </div>
     </div>
 
@@ -840,7 +931,7 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       <div class="card-body">
         <div class="price-block">
           <span class="price-main">$350</span><span class="price-suffix">+ / release</span>
-          <div class="price-plans">State wire: ~$350 · National: $800+ · Membership required · 6,000+ outlet network</div>
+          <div class="price-plans">$195 annual membership required · Local: $350 · Regional: $475–$575 · National: $805+ · Word overage & multimedia add-ons extra</div>
         </div>
         <div class="niches">
           <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-travel">Travel</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span>
@@ -861,11 +952,16 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">High-value clients</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.prnewswire.com" target="_blank">prnewswire.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+18887760942">+1 (888) 776-0942</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:privacy@cision.com">privacy@cision.com</a></div>
+        </div>
       </div>
     </div>
 
     <!-- 15. Business Wire -->
-    <div class="card" data-rank="15" data-price="475" data-ai="5"
+    <div class="card" data-rank="15" data-price="760" data-ai="5"
       data-niches="medical,education,legal,tech,nonprofit,dental,realestate,fitness,travel,auto,retail">
       <div class="card-stripe stripe-red"></div>
       <div class="card-top">
@@ -877,8 +973,8 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
       </div>
       <div class="card-body">
         <div class="price-block">
-          <span class="price-main">$475</span><span class="price-suffix">+ / release</span>
-          <div class="price-plans">Regional: ~$475 · National: $895+ · Annual membership available · Smart Targeting™</div>
+          <span class="price-main">$760</span><span class="price-suffix">+ / release</span>
+          <div class="price-plans">National US: ~$760 · Global: $1,200+ · No annual membership fee · Multimedia now bundled in national tier</div>
         </div>
         <div class="niches">
           <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-travel">Travel</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span>
@@ -899,6 +995,11 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
           </div>
           <span class="vol-badge">Enterprise clients</span>
         </div>
+        <div class="contact-info">
+          <div class="contact-row"><span class="contact-icon">🌐</span><a href="https://www.businesswire.com" target="_blank">businesswire.com</a></div>
+          <div class="contact-row"><span class="contact-icon">📞</span><a href="tel:+18002270845">+1 (800) 227-0845</a></div>
+          <div class="contact-row"><span class="contact-icon">✉️</span><a href="mailto:info@businesswire.com">info@businesswire.com</a></div>
+        </div>
       </div>
     </div>
 
@@ -918,28 +1019,28 @@ body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--
         </tr>
       </thead>
       <tbody>
-        <tr><td>Medical</td><td>EIN Presswire → eReleases for premium</td><td>$49.95</td><td>Compliance-safe, AI-ready, high authority signal</td></tr>
-        <tr><td>Education</td><td>EIN Presswire</td><td>$49.95</td><td>Best all-round coverage, geo-targeting for local schools</td></tr>
-        <tr><td>Home Improvement</td><td>PR Underground → Send2Press</td><td>$30</td><td>Local city targeting, contractor-friendly</td></tr>
-        <tr><td>Legal / Law Firms</td><td>Newswire.com → Accesswire</td><td>$99</td><td>Compliance-friendly, journalist targeting by legal beat</td></tr>
-        <tr><td>Restaurants / Food</td><td>EIN Presswire → Send2Press</td><td>$49.95</td><td>Local targeting + regional food media pickup</td></tr>
-        <tr><td>Beauty & Salon</td><td>PR Underground → PRWeb</td><td>$30</td><td>Local reach, lifestyle media distribution</td></tr>
-        <tr><td>Automotive</td><td>EIN Presswire → Send2Press</td><td>$49.95</td><td>Industry targeting, regional auto media</td></tr>
-        <tr><td>Technology / SaaS</td><td>Accesswire → Newswire.com</td><td>$99</td><td>AP/Yahoo Finance pickup, tech journalist database</td></tr>
+        <tr><td>Medical</td><td>EIN Presswire → eReleases for premium</td><td>$149</td><td>Compliance-safe, AI-ready, high authority signal</td></tr>
+        <tr><td>Education</td><td>EIN Presswire</td><td>$149</td><td>Best all-round coverage, geo-targeting for local schools</td></tr>
+        <tr><td>Home Improvement</td><td>PR Underground → Send2Press</td><td>$74.99</td><td>Local city targeting, contractor-friendly</td></tr>
+        <tr><td>Legal / Law Firms</td><td>Newswire.com → Accesswire</td><td>$175</td><td>Compliance-friendly, journalist targeting by legal beat</td></tr>
+        <tr><td>Restaurants / Food</td><td>EIN Presswire → Send2Press</td><td>$99</td><td>Local targeting + regional food media pickup</td></tr>
+        <tr><td>Beauty & Salon</td><td>PR Underground → PRWeb</td><td>$74.99</td><td>Local reach, lifestyle media distribution</td></tr>
+        <tr><td>Automotive</td><td>EIN Presswire → Send2Press</td><td>$99</td><td>Industry targeting, regional auto media</td></tr>
+        <tr><td>Technology / SaaS</td><td>Accesswire → Newswire.com</td><td>$175</td><td>AP/Yahoo Finance pickup, tech journalist database</td></tr>
         <tr><td>Retail / E-commerce</td><td>PRWeb → EIN Presswire</td><td>$99</td><td>Broad consumer media + social amplification</td></tr>
-        <tr><td>Non-profit / Charity</td><td>EIN Presswire → PRLog</td><td>Free–$49.95</td><td>Non-profit pricing often available, community reach</td></tr>
-        <tr><td>Dental / Orthodontics</td><td>EIN Presswire → Newswire.com</td><td>$49.95</td><td>Health niche targeting, local patient reach</td></tr>
-        <tr><td>Pet Services</td><td>PR Underground → PRLog</td><td>$30</td><td>Local targeting, lifestyle/consumer media</td></tr>
-        <tr><td>Travel & Hospitality</td><td>EIN Presswire → GlobeNewswire</td><td>$49.95</td><td>International reach + travel journalist database</td></tr>
-        <tr><td>Construction / Contractors</td><td>PR Underground → Send2Press</td><td>$30</td><td>Local city targeting, trade media distribution</td></tr>
-        <tr><td>Real Estate</td><td>EIN Presswire → Send2Press</td><td>$49.95</td><td>Local market targeting, real estate media pickup</td></tr>
-        <tr><td>Fitness & Wellness</td><td>PRWeb → EIN Presswire</td><td>$49.95</td><td>Health/lifestyle media, local gym/studio reach</td></tr>
+        <tr><td>Non-profit / Charity</td><td>EIN Presswire → PRLog</td><td>Free–$149</td><td>Non-profit pricing often available, community reach</td></tr>
+        <tr><td>Dental / Orthodontics</td><td>EIN Presswire → Newswire.com</td><td>$149</td><td>Health niche targeting, local patient reach</td></tr>
+        <tr><td>Pet Services</td><td>PR Underground → PRLog</td><td>$74.99</td><td>Local targeting, lifestyle/consumer media</td></tr>
+        <tr><td>Travel & Hospitality</td><td>EIN Presswire → GlobeNewswire</td><td>$149</td><td>International reach + travel journalist database</td></tr>
+        <tr><td>Construction / Contractors</td><td>PR Underground → Send2Press</td><td>$74.99</td><td>Local city targeting, trade media distribution</td></tr>
+        <tr><td>Real Estate</td><td>EIN Presswire → Send2Press</td><td>$149</td><td>Local market targeting, real estate media pickup</td></tr>
+        <tr><td>Fitness & Wellness</td><td>PRWeb → EIN Presswire</td><td>$99</td><td>Health/lifestyle media, local gym/studio reach</td></tr>
       </tbody>
     </table>
     </div>
 
     <div class="tip">
-      <strong>💡 Agency Strategy for 1–5 releases/month:</strong> At your current volume, per-release pricing beats subscriptions. Start with <strong>EIN Presswire ($49.95)</strong> as your default for most niches — it covers all 16 categories, has an agency dashboard, and delivers strong AI readiness. Bump up to <strong>Newswire.com ($99)</strong> for medical, dental, and legal clients who need compliance-safe structured distribution. Reserve <strong>eReleases or PR Newswire</strong> only for your most visibility-hungry clients. As volume grows past 10/month, revisit <strong>Prowly</strong> for its unlimited subscription model. Always ask EIN Presswire and Newswire.com directly for agency reseller rates — you can typically negotiate 20–35% off.
+      <strong>💡 Agency Strategy for 1–5 releases/month:</strong> At your current volume, per-release pricing beats subscriptions. Start with <strong>EIN Presswire ($149)</strong> as your default for most niches — it covers all 16 categories, has an agency dashboard, and delivers strong AI readiness. Bump up to <strong>Accesswire ($175+)</strong> for medical, dental, and legal clients who need compliance-safe structured distribution with unlimited word counts. Reserve <strong>eReleases or PR Newswire</strong> only for your most visibility-hungry clients. As volume grows past 10/month, revisit <strong>Prowly</strong> for its subscription model starting at $369/mo. Always ask EIN Presswire and Newswire.com directly for agency reseller rates — you can typically negotiate 20–35% off.
     </div>
   </div>
 
