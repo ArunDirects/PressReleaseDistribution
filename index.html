@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Press Release Distribution — Full Agency Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0e13;
+  --surface: #13161e;
+  --surface2: #1a1e29;
+  --border: #252a38;
+  --text: #e8e6e0;
+  --muted: #7a7f94;
+  --accent: #f0a500;
+  --accent2: #3d8ef0;
+  --green: #3ecf8e;
+  --red: #f05252;
+  --purple: #a78bfa;
+  --tag-h: #1e2d1e;
+  --tag-c: #3ecf8e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Epilogue', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* HEADER */
+.header {
+  padding: 56px 48px 48px;
+  background: linear-gradient(135deg, #0c0e13 0%, #111520 60%, #0f1420 100%);
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(240,165,0,0.06) 0%, transparent 70%);
+}
+.header::after {
+  content: '';
+  position: absolute; bottom: -60px; left: 30%;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(61,142,240,0.05) 0%, transparent 70%);
+}
+.header-eyebrow {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px; font-weight: 600;
+}
+.header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(30px, 4vw, 52px); font-weight: 800;
+  line-height: 1.1; max-width: 700px; margin-bottom: 16px;
+}
+.header h1 span { color: var(--accent); }
+.header p { color: var(--muted); max-width: 600px; font-size: 15px; line-height: 1.7; }
+
+.stat-row {
+  display: flex; gap: 32px; flex-wrap: wrap;
+  margin-top: 32px; padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--accent); }
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+/* CONTROLS */
+.controls {
+  padding: 24px 48px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+}
+.controls-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+  white-space: nowrap;
+}
+.filter-group { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.filter-btn {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 12px; font-weight: 500;
+  padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--muted);
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active {
+  background: var(--accent); color: #000;
+  border-color: var(--accent); font-weight: 700;
+}
+
+/* SORT BAR */
+.sort-bar {
+  padding: 14px 48px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+}
+.sort-label { font-size: 12px; color: var(--muted); }
+.sort-btn {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  padding: 5px 12px; border-radius: 4px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--muted);
+  cursor: pointer; transition: all 0.15s; text-transform: uppercase;
+}
+.sort-btn:hover, .sort-btn.active { border-color: var(--accent2); color: var(--accent2); }
+
+#result-count {
+  margin-left: auto; font-size: 12px; color: var(--muted);
+  font-family: 'Syne', sans-serif;
+}
+
+/* GRID */
+.main { padding: 32px 48px 64px; }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  border-color: #333;
+}
+.card.hidden { display: none; }
+
+.card-stripe { height: 3px; }
+.stripe-gold { background: linear-gradient(90deg, var(--accent), #e08c00); }
+.stripe-blue { background: linear-gradient(90deg, var(--accent2), #2a6fd6); }
+.stripe-green { background: linear-gradient(90deg, var(--green), #2ab07a); }
+.stripe-purple { background: linear-gradient(90deg, var(--purple), #7c5bf0); }
+.stripe-red { background: linear-gradient(90deg, var(--red), #d03030); }
+.stripe-gray { background: linear-gradient(90deg, #555, #333); }
+
+.card-top {
+  padding: 20px 20px 16px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  border-bottom: 1px solid var(--border);
+}
+.card-name-wrap { display: flex; flex-direction: column; gap: 4px; }
+.card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 19px; font-weight: 800; color: var(--text);
+}
+.card-tagline { font-size: 12px; color: var(--muted); font-style: italic; }
+
+.badge {
+  font-family: 'Syne', sans-serif;
+  font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.badge-top { background: rgba(240,165,0,0.15); color: var(--accent); border: 1px solid rgba(240,165,0,0.3); }
+.badge-great { background: rgba(61,142,240,0.12); color: var(--accent2); border: 1px solid rgba(61,142,240,0.25); }
+.badge-solid { background: rgba(62,207,142,0.1); color: var(--green); border: 1px solid rgba(62,207,142,0.2); }
+.badge-budget { background: rgba(167,139,250,0.12); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
+.badge-premium { background: rgba(240,82,82,0.1); color: var(--red); border: 1px solid rgba(240,82,82,0.2); }
+
+.card-body { padding: 16px 20px 20px; }
+
+.price-block { margin-bottom: 14px; }
+.price-main {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px; font-weight: 800; color: var(--text);
+}
+.price-suffix { font-size: 13px; color: var(--muted); margin-left: 4px; }
+.price-plans { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+
+/* NICHE PILLS */
+.niches { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.niche {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+  padding: 3px 9px; border-radius: 4px;
+  text-transform: uppercase;
+}
+.n-medical    { background: rgba(240,82,82,0.12); color: #f08080; }
+.n-education  { background: rgba(62,207,142,0.1); color: #3ecf8e; }
+.n-home       { background: rgba(240,165,0,0.1); color: #f0b540; }
+.n-legal      { background: rgba(167,139,250,0.12); color: #c4b0fc; }
+.n-restaurant { background: rgba(240,120,50,0.12); color: #f09060; }
+.n-beauty     { background: rgba(240,100,180,0.12); color: #f080c0; }
+.n-auto       { background: rgba(80,160,240,0.12); color: #80bff0; }
+.n-tech       { background: rgba(61,142,240,0.12); color: #7bb8f5; }
+.n-retail     { background: rgba(200,200,80,0.12); color: #d0d060; }
+.n-nonprofit  { background: rgba(100,200,100,0.12); color: #80d080; }
+.n-dental     { background: rgba(100,180,240,0.12); color: #80c0f0; }
+.n-pet        { background: rgba(200,140,80,0.12); color: #d0a060; }
+.n-travel     { background: rgba(80,200,200,0.12); color: #60d0d0; }
+.n-construction { background: rgba(180,140,80,0.12); color: #c0a050; }
+.n-realestate { background: rgba(140,180,100,0.12); color: #a0c070; }
+.n-fitness    { background: rgba(80,200,160,0.12); color: #60d0b0; }
+
+.features {
+  list-style: none; font-size: 12.5px; color: var(--muted);
+  display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px;
+}
+.features li { display: flex; gap: 8px; align-items: flex-start; }
+.features li::before {
+  content: '›'; color: var(--accent2);
+  font-weight: 700; font-size: 14px; line-height: 1.3; flex-shrink: 0;
+}
+.features li strong { color: var(--text); font-weight: 500; }
+
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 14px; border-top: 1px solid var(--border);
+  gap: 12px; flex-wrap: wrap;
+}
+
+.ai-block { display: flex; align-items: center; gap: 8px; }
+.ai-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-family: 'Syne', sans-serif; }
+.stars { display: flex; gap: 2px; }
+.star { font-size: 12px; }
+.star.on { color: var(--green); }
+.star.half { color: var(--accent); }
+.star.off { color: #333; }
+
+.vol-badge {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+  padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+  background: rgba(61,142,240,0.1); color: var(--accent2);
+  font-family: 'Syne', sans-serif;
+}
+
+/* RECOMMENDATION TABLE */
+.rec-section { margin-top: 48px; }
+.sec-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 800;
+  margin-bottom: 20px; color: var(--text);
+  display: flex; align-items: center; gap: 12px;
+}
+.sec-heading::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+.rec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rec-table th {
+  text-align: left; padding: 12px 14px;
+  background: var(--surface2);
+  color: var(--muted); font-family: 'Syne', sans-serif;
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.rec-table td {
+  padding: 11px 14px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.rec-table tr:last-child td { border-bottom: none; }
+.rec-table tr:hover td { background: rgba(255,255,255,0.02); }
+.rec-table td:first-child { color: var(--muted); font-size: 11px; font-family:'Syne',sans-serif; letter-spacing:1px; text-transform:uppercase; }
+.rec-table td:nth-child(2) { color: var(--text); font-weight: 500; }
+.rec-table td:nth-child(3) { color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 700; }
+
+.tip {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px; padding: 20px 24px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.7;
+}
+.tip strong { color: var(--text); }
+
+@media (max-width: 700px) {
+  .header, .controls, .sort-bar, .main { padding-left: 20px; padding-right: 20px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .stat-row { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Agency Resource · 2025 Edition</div>
+  <h1>Press Release Distribution<br><span>Complete Agency Guide</span></h1>
+  <p>15 services evaluated across all your client niches — filter by category to see which platforms best serve each type of client. Optimized for 1–5 releases/month volume and AI search readiness.</p>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-val">15</div><div class="stat-label">Services Reviewed</div></div>
+    <div class="stat"><div class="stat-val">16</div><div class="stat-label">Client Niches Covered</div></div>
+    <div class="stat"><div class="stat-val">$9</div><div class="stat-label">Lowest Per-Release</div></div>
+    <div class="stat"><div class="stat-val">5/5</div><div class="stat-label">Top AI-Ready Score</div></div>
+  </div>
+</div>
+
+<div class="controls">
+  <span class="controls-label">Filter by Niche:</span>
+  <div class="filter-group" id="filters">
+    <button class="filter-btn active" data-niche="all">All Niches</button>
+    <button class="filter-btn" data-niche="medical">Medical</button>
+    <button class="filter-btn" data-niche="education">Education</button>
+    <button class="filter-btn" data-niche="home">Home Improvement</button>
+    <button class="filter-btn" data-niche="legal">Legal</button>
+    <button class="filter-btn" data-niche="restaurant">Restaurant</button>
+    <button class="filter-btn" data-niche="beauty">Beauty & Salon</button>
+    <button class="filter-btn" data-niche="auto">Automotive</button>
+    <button class="filter-btn" data-niche="tech">Technology</button>
+    <button class="filter-btn" data-niche="retail">Retail</button>
+    <button class="filter-btn" data-niche="nonprofit">Non-profit</button>
+    <button class="filter-btn" data-niche="dental">Dental</button>
+    <button class="filter-btn" data-niche="pet">Pet Services</button>
+    <button class="filter-btn" data-niche="travel">Travel</button>
+    <button class="filter-btn" data-niche="construction">Construction</button>
+    <button class="filter-btn" data-niche="realestate">Real Estate</button>
+    <button class="filter-btn" data-niche="fitness">Fitness</button>
+  </div>
+</div>
+
+<div class="sort-bar">
+  <span class="sort-label">Sort by:</span>
+  <button class="sort-btn active" data-sort="rank">Our Rank</button>
+  <button class="sort-btn" data-sort="price">Price ↑</button>
+  <button class="sort-btn" data-sort="ai">AI Score</button>
+  <span id="result-count">15 services shown</span>
+</div>
+
+<div class="main">
+  <div class="cards-grid" id="cards-grid">
+
+    <!-- 1. EIN Presswire -->
+    <div class="card" data-rank="1" data-price="49" data-ai="5"
+      data-niches="medical,education,home,legal,restaurant,beauty,auto,tech,retail,nonprofit,dental,pet,travel,construction,realestate,fitness">
+      <div class="card-stripe stripe-gold"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">EIN Presswire</div>
+          <div class="card-tagline">Best all-around for agencies</div>
+        </div>
+        <span class="badge badge-top">🏆 Top Pick</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$49.95</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Free trial → $99.95/mo unlimited · Agency bundles available on request</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
+        </div>
+        <ul class="features">
+          <li><strong>AP News, Google News, Bing News</strong> syndication</li>
+          <li>Permanent indexed URLs crawled by AI engines (Perplexity, ChatGPT, Gemini)</li>
+          <li>Industry + geo-targeting for every niche</li>
+          <li>Multi-client agency dashboard — manage all clients in one place</li>
+          <li>Agency/reseller volume pricing (ask directly)</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">1–5/mo ✓ ideal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Newswire.com -->
+    <div class="card" data-rank="2" data-price="99" data-ai="5"
+      data-niches="medical,education,home,legal,restaurant,beauty,auto,tech,retail,nonprofit,dental,pet,travel,construction,realestate,fitness">
+      <div class="card-stripe stripe-blue"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">Newswire.com</div>
+          <div class="card-tagline">Best for AI search optimization</div>
+        </div>
+        <span class="badge badge-great">AI-First</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$99</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Basic: $99 · Advanced: $199 · Agency white-label: custom pricing</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-travel">Travel</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-construction">Construction</span><span class="niche n-pet">Pet</span>
+        </div>
+        <ul class="features">
+          <li>Explicitly built for <strong>SEO + AI search visibility</strong></li>
+          <li>Structured data markup included in every release</li>
+          <li>White-label agency dashboard — branded for your agency</li>
+          <li>Compliance-friendly for medical, dental, legal content</li>
+          <li>200+ newsrooms + Google News distribution</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star half">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">1–5/mo ✓ ideal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PRWeb -->
+    <div class="card" data-rank="3" data-price="99" data-ai="4"
+      data-niches="medical,education,home,legal,restaurant,beauty,auto,tech,retail,nonprofit,dental,pet,travel,construction,realestate,fitness">
+      <div class="card-stripe stripe-green"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">PRWeb (Cision)</div>
+          <div class="card-tagline">SEO-focused, broad niche support</div>
+        </div>
+        <span class="badge badge-solid">SEO Strong</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$99</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Basic: $99 · Standard: $159 · Advanced: $289 · Cision media add-ons available</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
+        </div>
+        <ul class="features">
+          <li>Backed by <strong>Cision's media database</strong> — widest journalist coverage</li>
+          <li>Google News, Bing News, AP News distribution</li>
+          <li>Social media amplification built in</li>
+          <li>Industry vertical targeting across all niches</li>
+          <li>Good for agencies wanting Cision upgrade path later</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">1–5/mo ✓ ideal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Accesswire -->
+    <div class="card" data-rank="4" data-price="225" data-ai="4"
+      data-niches="medical,education,legal,tech,retail,nonprofit,dental,realestate,fitness,travel,auto">
+      <div class="card-stripe stripe-blue"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">Accesswire</div>
+          <div class="card-tagline">Best agency reseller program</div>
+        </div>
+        <span class="badge badge-great">Agency Friendly</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$225</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Per release: ~$225 · Agency subscription plans available (significant discount)</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-travel">Travel</span><span class="niche n-auto">Auto</span>
+        </div>
+        <ul class="features">
+          <li>Direct feeds to <strong>AP, Yahoo Finance, MarketWatch, Benzinga</strong></li>
+          <li>Transparent flat-rate pricing — no hidden membership fees</li>
+          <li>Strong <strong>agency reseller program</strong> with revenue share</li>
+          <li>High-authority dofollow backlinks on every release</li>
+          <li>Healthcare, legal, and tech specialty packages</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">1–5/mo ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. eReleases -->
+    <div class="card" data-rank="5" data-price="299" data-ai="4"
+      data-niches="medical,education,home,legal,tech,retail,nonprofit,dental,realestate,fitness,travel,construction,beauty,restaurant,auto,pet">
+      <div class="card-stripe stripe-gold"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">eReleases</div>
+          <div class="card-tagline">PR Newswire reach at lower cost</div>
+        </div>
+        <span class="badge badge-solid">High Reach</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$299</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Buzzbuilder: $299 · Newsmaker: $399 · PR Pro: $499 · Writing assistance available</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
+        </div>
+        <ul class="features">
+          <li>Accesses <strong>PR Newswire's full distribution network</strong></li>
+          <li>Dedicated PR specialist helps write/edit each release</li>
+          <li>Journalist targeting by beat: health, food, tech, legal, auto</li>
+          <li>High authority backlinks — strong AI citation signal</li>
+          <li>Best for clients wanting maximum media pickup</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">1–5/mo ✓ ideal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Prowly -->
+    <div class="card" data-rank="6" data-price="258" data-ai="3"
+      data-niches="medical,education,home,legal,restaurant,beauty,auto,tech,retail,nonprofit,dental,pet,travel,construction,realestate,fitness">
+      <div class="card-stripe stripe-purple"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">Prowly</div>
+          <div class="card-tagline">Full-service agency PR platform</div>
+        </div>
+        <span class="badge badge-budget">Agency CRM</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$258</span><span class="price-suffix">/ month</span>
+          <div class="price-plans">Essential: $258/mo · Pro: $429/mo · Unlimited releases + journalist CRM included</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
+        </div>
+        <ul class="features">
+          <li>All-in-one: CRM + distribution + branded newsrooms per client</li>
+          <li>Media database of <strong>1M+ journalists</strong> across every niche</li>
+          <li>Unlimited releases on subscription — great at scale</li>
+          <li>Branded online newsroom for each client website</li>
+          <li>Note: at 1–5/mo volume, per-release services may be cheaper</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star half">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">Better at 6+/mo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. GlobeNewswire -->
+    <div class="card" data-rank="7" data-price="250" data-ai="4"
+      data-niches="medical,education,legal,tech,retail,nonprofit,dental,realestate,fitness,travel,auto">
+      <div class="card-stripe stripe-blue"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">GlobeNewswire</div>
+          <div class="card-tagline">Nasdaq-affiliated authority</div>
+        </div>
+        <span class="badge badge-great">High Authority</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$250</span><span class="price-suffix">+ / release</span>
+          <div class="price-plans">Starter: ~$250 · Pro: ~$450 · Enterprise custom · Multilingual options</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-travel">Travel</span><span class="niche n-auto">Auto</span><span class="niche n-fitness">Fitness</span>
+        </div>
+        <ul class="features">
+          <li>Nasdaq-affiliated = very high credibility signal for AI</li>
+          <li>Strong healthcare, legal, and financial press reach</li>
+          <li>Automated social sharing + analytics dashboard</li>
+          <li>Multilingual distribution — good for diverse local markets</li>
+          <li>Less suited to restaurants, pet, beauty niches</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">1–5/mo ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Send2Press -->
+    <div class="card" data-rank="8" data-price="89" data-ai="3"
+      data-niches="education,home,restaurant,beauty,auto,retail,nonprofit,pet,travel,construction,realestate,fitness,dental">
+      <div class="card-stripe stripe-green"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">Send2Press</div>
+          <div class="card-tagline">Best for regional TV & radio pickup</div>
+        </div>
+        <span class="badge badge-solid">Regional Expert</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$89</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Economy: $89 · Standard: $149 · Premium: $249 · All include journalist delivery</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-pet">Pet</span><span class="niche n-travel">Travel</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-dental">Dental</span>
+        </div>
+        <ul class="features">
+          <li>Strong pickup by <strong>regional TV, radio, local news</strong></li>
+          <li>Long-term indexed archive (10+ years) — great AI discoverability</li>
+          <li>US-based editorial review on every release</li>
+          <li>Journalist email delivery to relevant beats</li>
+          <li>Best for local businesses wanting broadcast attention</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">1–5/mo ✓ ideal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. PR Underground -->
+    <div class="card" data-rank="9" data-price="30" data-ai="2"
+      data-niches="education,home,restaurant,beauty,auto,retail,pet,construction,realestate,fitness,dental">
+      <div class="card-stripe stripe-green"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">PR Underground</div>
+          <div class="card-tagline">Local targeting specialist</div>
+        </div>
+        <span class="badge badge-solid">Local Focus</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$30</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Single: $30 · 10-pack: $249 (~$25 each) · Monthly subscription plans available</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span><span class="niche n-pet">Pet</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-dental">Dental</span>
+        </div>
+        <ul class="features">
+          <li>Strong <strong>city/zip-level targeting</strong> — ideal for local businesses</li>
+          <li>Distribution to local news sites, community blogs</li>
+          <li>Google News included on paid tiers</li>
+          <li>10-pack great for agencies with multiple local clients</li>
+          <li>Best for: contractors, salons, restaurants, realtors</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star half">★</span><span class="star off">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">1–5/mo ✓ ideal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. PRLog -->
+    <div class="card" data-rank="10" data-price="0" data-ai="2"
+      data-niches="education,home,restaurant,beauty,auto,retail,nonprofit,pet,construction,realestate,fitness,dental">
+      <div class="card-stripe stripe-purple"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">PRLog</div>
+          <div class="card-tagline">Free tier with Google News</div>
+        </div>
+        <span class="badge badge-budget">💰 Cheapest</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">Free</span><span class="price-suffix"> – $49/release</span>
+          <div class="price-plans">Free: basic · Pro $49: Google News + more outlets · Volume packs available</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-pet">Pet</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-dental">Dental</span>
+        </div>
+        <ul class="features">
+          <li>Free tier still gets permanent archive URL (AI crawlable)</li>
+          <li>Google News on paid $49 plan</li>
+          <li>Good for testing press releases before committing budget</li>
+          <li>Industry category tagging available</li>
+          <li>Not ideal for medical/legal due to lower authority signal</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">Starter budget</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. 24-7 Press Release -->
+    <div class="card" data-rank="11" data-price="19" data-ai="2"
+      data-niches="education,home,restaurant,beauty,auto,retail,nonprofit,pet,construction,realestate,fitness">
+      <div class="card-stripe stripe-purple"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">24-7 Press Release</div>
+          <div class="card-tagline">Ultra-budget entry point</div>
+        </div>
+        <span class="badge badge-budget">From $19</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$19</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Startup: $19 · Visibility Boost: $59 · PR Agency: $99 · All tiers self-serve</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-pet">Pet</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span>
+        </div>
+        <ul class="features">
+          <li>Absolute lowest entry cost — great for testing</li>
+          <li>Google News on $59+ tier</li>
+          <li>Social media distribution included</li>
+          <li>Basic analytics and reporting</li>
+          <li>Not recommended for medical, dental, legal (low authority)</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star half">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">Tight budgets</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. IssueWire -->
+    <div class="card" data-rank="12" data-price="9" data-ai="2"
+      data-niches="education,home,restaurant,beauty,auto,retail,nonprofit,pet,construction,realestate,fitness,dental">
+      <div class="card-stripe stripe-gray"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">IssueWire</div>
+          <div class="card-tagline">Cheapest paid option</div>
+        </div>
+        <span class="badge badge-budget">From $9</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$9</span><span class="price-suffix">/ release</span>
+          <div class="price-plans">Basic: $9 · Standard: $49 · Premium: $99 · Agency volume packs available</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-beauty">Beauty</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-pet">Pet</span><span class="niche n-construction">Construction</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-dental">Dental</span>
+        </div>
+        <ul class="features">
+          <li>Lowest paid cost — good for high-volume low-budget clients</li>
+          <li>Google News on Premium ($99) tier</li>
+          <li>Dofollow backlinks on paid plans</li>
+          <li>Industry category targeting</li>
+          <li>Agency volume packs reduce per-release cost further</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">Volume friendly</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. openPR -->
+    <div class="card" data-rank="13" data-price="0" data-ai="2"
+      data-niches="medical,education,home,legal,restaurant,beauty,auto,tech,retail,nonprofit,dental,pet,travel,construction,realestate,fitness">
+      <div class="card-stripe stripe-gray"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">openPR</div>
+          <div class="card-tagline">Free with international reach</div>
+        </div>
+        <span class="badge badge-budget">Free Tier</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">Free</span><span class="price-suffix"> – $99/release</span>
+          <div class="price-plans">Free basic · Standard $49 · Premium $99 · International EU + US distribution</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-home">Home Impr</span><span class="niche n-legal">Legal</span><span class="niche n-restaurant">Restaurant</span><span class="niche n-auto">Auto</span><span class="niche n-tech">Tech</span><span class="niche n-retail">Retail</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-travel">Travel</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-construction">Construction</span><span class="niche n-pet">Pet</span><span class="niche n-beauty">Beauty</span>
+        </div>
+        <ul class="features">
+          <li>Free submission with permanent archive URL (AI-discoverable)</li>
+          <li>International distribution — EU + US — useful for travel clients</li>
+          <li>Google News on paid tiers</li>
+          <li>Industry-specific sections for health, education, auto, travel</li>
+          <li>Long-indexed archive boosts AI discoverability over time</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star off">★</span><span class="star off">★</span><span class="star off">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">Free option</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. PR Newswire -->
+    <div class="card" data-rank="14" data-price="350" data-ai="5"
+      data-niches="medical,education,legal,tech,nonprofit,dental,realestate,fitness,travel,auto,retail">
+      <div class="card-stripe stripe-red"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">PR Newswire</div>
+          <div class="card-tagline">Maximum authority — premium only</div>
+        </div>
+        <span class="badge badge-premium">Premium Tier</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$350</span><span class="price-suffix">+ / release</span>
+          <div class="price-plans">State wire: ~$350 · National: $800+ · Membership required · 6,000+ outlet network</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-travel">Travel</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span>
+        </div>
+        <ul class="features">
+          <li>Most authoritative network — <strong>6,000+ media outlets</strong></li>
+          <li>Most cited source by AI engines (Perplexity, ChatGPT)</li>
+          <li>Strong medical, legal, dental journalist database</li>
+          <li>Multimedia support — video, infographics, data embeds</li>
+          <li>Use only for premium clients where authority matters most</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">High-value clients</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15. Business Wire -->
+    <div class="card" data-rank="15" data-price="475" data-ai="5"
+      data-niches="medical,education,legal,tech,nonprofit,dental,realestate,fitness,travel,auto,retail">
+      <div class="card-stripe stripe-red"></div>
+      <div class="card-top">
+        <div class="card-name-wrap">
+          <div class="card-name">Business Wire</div>
+          <div class="card-tagline">Berkshire Hathaway — highest trust</div>
+        </div>
+        <span class="badge badge-premium">Enterprise</span>
+      </div>
+      <div class="card-body">
+        <div class="price-block">
+          <span class="price-main">$475</span><span class="price-suffix">+ / release</span>
+          <div class="price-plans">Regional: ~$475 · National: $895+ · Annual membership available · Smart Targeting™</div>
+        </div>
+        <div class="niches">
+          <span class="niche n-medical">Medical</span><span class="niche n-education">Education</span><span class="niche n-legal">Legal</span><span class="niche n-tech">Tech</span><span class="niche n-nonprofit">Non-profit</span><span class="niche n-dental">Dental</span><span class="niche n-realestate">Real Estate</span><span class="niche n-fitness">Fitness</span><span class="niche n-travel">Travel</span><span class="niche n-auto">Auto</span><span class="niche n-retail">Retail</span>
+        </div>
+        <ul class="features">
+          <li>Berkshire Hathaway-owned = highest possible trust signal</li>
+          <li>Smart Targeting™ by industry + geography simultaneously</li>
+          <li>Strong healthcare & legal editorial credibility</li>
+          <li>Highly cited by AI tools as authoritative news source</li>
+          <li>Newsroom CMS for managing multiple client releases</li>
+        </ul>
+        <div class="card-footer">
+          <div class="ai-block">
+            <span class="ai-label">AI Readiness</span>
+            <div class="stars">
+              <span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span>
+            </div>
+          </div>
+          <span class="vol-badge">Enterprise clients</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+
+  <!-- NICHE RECOMMENDATION TABLE -->
+  <div class="rec-section">
+    <div class="sec-heading">Recommended Service by Client Niche</div>
+    <div style="overflow-x:auto;">
+    <table class="rec-table">
+      <thead>
+        <tr>
+          <th>Client Niche</th>
+          <th>Best Pick (Value)</th>
+          <th>Starting Price</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Medical</td><td>EIN Presswire → eReleases for premium</td><td>$49.95</td><td>Compliance-safe, AI-ready, high authority signal</td></tr>
+        <tr><td>Education</td><td>EIN Presswire</td><td>$49.95</td><td>Best all-round coverage, geo-targeting for local schools</td></tr>
+        <tr><td>Home Improvement</td><td>PR Underground → Send2Press</td><td>$30</td><td>Local city targeting, contractor-friendly</td></tr>
+        <tr><td>Legal / Law Firms</td><td>Newswire.com → Accesswire</td><td>$99</td><td>Compliance-friendly, journalist targeting by legal beat</td></tr>
+        <tr><td>Restaurants / Food</td><td>EIN Presswire → Send2Press</td><td>$49.95</td><td>Local targeting + regional food media pickup</td></tr>
+        <tr><td>Beauty & Salon</td><td>PR Underground → PRWeb</td><td>$30</td><td>Local reach, lifestyle media distribution</td></tr>
+        <tr><td>Automotive</td><td>EIN Presswire → Send2Press</td><td>$49.95</td><td>Industry targeting, regional auto media</td></tr>
+        <tr><td>Technology / SaaS</td><td>Accesswire → Newswire.com</td><td>$99</td><td>AP/Yahoo Finance pickup, tech journalist database</td></tr>
+        <tr><td>Retail / E-commerce</td><td>PRWeb → EIN Presswire</td><td>$99</td><td>Broad consumer media + social amplification</td></tr>
+        <tr><td>Non-profit / Charity</td><td>EIN Presswire → PRLog</td><td>Free–$49.95</td><td>Non-profit pricing often available, community reach</td></tr>
+        <tr><td>Dental / Orthodontics</td><td>EIN Presswire → Newswire.com</td><td>$49.95</td><td>Health niche targeting, local patient reach</td></tr>
+        <tr><td>Pet Services</td><td>PR Underground → PRLog</td><td>$30</td><td>Local targeting, lifestyle/consumer media</td></tr>
+        <tr><td>Travel & Hospitality</td><td>EIN Presswire → GlobeNewswire</td><td>$49.95</td><td>International reach + travel journalist database</td></tr>
+        <tr><td>Construction / Contractors</td><td>PR Underground → Send2Press</td><td>$30</td><td>Local city targeting, trade media distribution</td></tr>
+        <tr><td>Real Estate</td><td>EIN Presswire → Send2Press</td><td>$49.95</td><td>Local market targeting, real estate media pickup</td></tr>
+        <tr><td>Fitness & Wellness</td><td>PRWeb → EIN Presswire</td><td>$49.95</td><td>Health/lifestyle media, local gym/studio reach</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="tip">
+      <strong>💡 Agency Strategy for 1–5 releases/month:</strong> At your current volume, per-release pricing beats subscriptions. Start with <strong>EIN Presswire ($49.95)</strong> as your default for most niches — it covers all 16 categories, has an agency dashboard, and delivers strong AI readiness. Bump up to <strong>Newswire.com ($99)</strong> for medical, dental, and legal clients who need compliance-safe structured distribution. Reserve <strong>eReleases or PR Newswire</strong> only for your most visibility-hungry clients. As volume grows past 10/month, revisit <strong>Prowly</strong> for its unlimited subscription model. Always ask EIN Presswire and Newswire.com directly for agency reseller rates — you can typically negotiate 20–35% off.
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+const grid = document.getElementById('cards-grid');
+const cards = Array.from(grid.querySelectorAll('.card'));
+const countEl = document.getElementById('result-count');
+let activeNiche = 'all';
+let activeSort = 'rank';
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeNiche = btn.dataset.niche;
+  applyFilter();
+});
+
+document.querySelectorAll('.sort-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeSort = btn.dataset.sort;
+    applyFilter();
+  });
+});
+
+function applyFilter() {
+  let visible = cards.filter(card => {
+    if (activeNiche === 'all') return true;
+    return card.dataset.niches.split(',').includes(activeNiche);
+  });
+
+  visible.sort((a, b) => {
+    if (activeSort === 'rank') return +a.dataset.rank - +b.dataset.rank;
+    if (activeSort === 'price') return +a.dataset.price - +b.dataset.price;
+    if (activeSort === 'ai') return +b.dataset.ai - +a.dataset.ai;
+    return 0;
+  });
+
+  cards.forEach(c => { c.classList.add('hidden'); grid.removeChild(c); });
+  visible.forEach(c => { c.classList.remove('hidden'); grid.appendChild(c); });
+  cards.filter(c => !visible.includes(c)).forEach(c => { c.classList.add('hidden'); grid.appendChild(c); });
+
+  countEl.textContent = `${visible.length} service${visible.length !== 1 ? 's' : ''} shown`;
+}
+</script>
+</body>
+</html>
